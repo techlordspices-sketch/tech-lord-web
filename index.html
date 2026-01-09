@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tech Lord Empire</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Montserrat:wght@400;700&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: #020b12;
+    color: #ffffff;
+    font-family: 'Orbitron', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 90%;
+    max-width: 700px;
+    padding: 30px;
+    border-radius: 18px;
+    background: #050f18;
+    box-shadow: 0 0 25px #00ffff;
+    text-align: center;
+    display: none;
+}
+
+.container.active {
+    display: block;
+}
+
+h1, h2 {
+    color: #00ffff;
+    text-shadow: 0 0 12px #00ffff;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    text-align: left;
+    color: #ccc;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    border-radius: 10px;
+    border: none;
+    background: #0b1c2d;
+    color: #00ffff;
+    font-family: 'Montserrat', sans-serif;
+}
+
+button {
+    margin-top: 25px;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 12px;
+    background: #00ffff;
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+.course {
+    text-align: left;
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+.choice-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="container active" id="page1">
+    <h1>TECH LORD EMPIRE</h1>
+
+    <label>Name</label>
+    <input id="name">
+
+    <label>Email</label>
+    <input type="email" id="email">
+
+    <label>Password</label>
+    <input type="password">
+
+    <label>Phone</label>
+    <input>
+
+    <label>Age</label>
+    <input type="number" id="age">
+
+    <button onclick="checkAge()">NEXT</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="container" id="page2">
+    <h2 style="font-size:45px;font-family:Rajdhani;">
+        WELCOME TO<br>TECH LORDS EMPIRE
+    </h2>
+    <button onclick="goTo('page3')">Proceed to Next Page</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="container" id="page3">
+    <h2>Cyber Security Course</h2>
+    <div class="course">
+        To become a cyber security expert is an overwhelming thing that’s not actually easy as people see.<br><br>
+
+        In this course I’m going to teach and explain cyber security, how it works, practical knowledge and more from my own experience as an expert.<br><br>
+
+        If one reads and practices everything taught here, you should be able to call yourself a cyber security practitioner.<br><br>
+
+        <b>#Step 1</b><br>
+        Understand the basics of I.T.<br><br>
+
+        <b>What’s Information?</b><br>
+        Information is processed data that is meaningful.<br>
+        Data – raw facts (numbers, text, symbols)<br>
+        Information – data that has meaning<br><br>
+
+        ✔ Hardware<br>
+        ✔ How computers and the internet work<br>
+        ✔ Operating system functions<br>
+        ✔ How data moves across networks<br>
+        ✔ Ports and protocols<br>
+        ✔ Firewalls, IP address and DNS<br>
+        ✔ Cyber security core principles (threats, vulnerabilities, attacks, CIA Triad)<br><br>
+
+        <b>#Step 2</b><br>
+        Learn programming languages – especially Python.<br>
+        Used for automation, tools, scripts and exploits.<br><br>
+
+        <b>#Step 3</b><br>
+        Master computer networking.<br>
+        Learn OSI model, TCP/IP, ARP, packets.<br><br>
+
+        <b>#Step 4</b><br>
+        Learn essential tools:<br>
+        NMAP – scanning<br>
+        WIRESHARK – traffic analysis<br>
+        Web security testing<br>
+        Metasploit – hands-on practice<br><br>
+
+        <b>#Choose Your Path</b><br>
+        Penetration Tester, SOC Analyst, Malware Analyst, Cloud Security.
+    </div>
+
+    <p style="margin-top:20px;">Did you understand this lecture?</p>
+
+    <div class="choice-buttons">
+        <button onclick="goTo('page5')">YES</button>
+        <button onclick="goTo('page4')">NO</button>
+    </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="container" id="page4">
+    <h2>Need Help?</h2>
+    <p>
+        Contact me for further explanation:<br><br>
+        📞 0503982274<br>
+        📧 techlordspices@gmail.com
+    </p>
+    <button onclick="goTo('page5')">OK</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="container" id="page5">
+    <h2>BYE BYE 👋</h2>
+    <p>Tech Lords Empire wishes you the best.</p>
+</div>
+
+<script>
+function goTo(id) {
+    document.querySelectorAll('.container').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+function checkAge() {
+    let age = document.getElementById('age').value;
+    if (age < 18) {
+        alert("Access denied. You must be 18 or older.");
+    } else {
+        goTo('page2');
+    }
+}
+</script>
+
+</body>
+</html>
